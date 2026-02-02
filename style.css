@@ -1,0 +1,189 @@
+body {
+    /* 1. Reset Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-size: 15pt;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* 2. Styling Kartu Tokoh (Figure Card) */
+.figure-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.figure-card:hover {
+  transform: translateY(-10px);
+}
+
+.figure-img {
+  width: 100%;
+  height: 250px; /* Ukuran pas untuk foto tokoh */
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.figure-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Foto tidak gepeng */
+  display: block;
+}
+
+.figure-content {
+  padding: 20px;
+}
+
+/* 3. Timeline BPUPKI (Light Mode & Clean) */
+#sidang {
+  padding: 60px 20px;
+  background-color: #ffffff !important;
+}
+
+#sidang .timeline-item::before,
+#sidang .timeline-date::before,
+#sidang .timeline-date::after {
+  content: none !important;
+  display: none !important;
+}
+
+.timeline {
+  position: relative;
+  max-width: 1000px;
+  margin: 40px auto;
+  list-style: none !important;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #e2e8f0 !important;
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+  margin-bottom: 40px;
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  width: 14px;
+  height: 14px;
+  background: #3b82f6 !important;
+  border: 3px solid #ffffff !important;
+  border-radius: 50% !important;
+  z-index: 10 !important;
+  box-shadow: 0 0 0 2px #3b82f6 !important;
+}
+
+.timeline-item.left { left: 0; padding-right: 40px; text-align: right; }
+.timeline-item.right { left: 50%; padding-left: 40px; text-align: left; }
+
+.timeline-item.left::after { right: -10px !important; }
+.timeline-item.right::after { left: -10px !important; }
+
+/* 4. Card Timeline (Warna Terang agar Kontras) */
+.timeline-content {
+  background: #f8fafc !important; /* Gunakan warna terang */
+  color: #334155 !important;
+  padding: 24px !important;
+  border-radius: 12px !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05) !important;
+  text-align: left !important;
+}
+
+.timeline-date {
+  all: unset !important;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  color: #ef4444 !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  margin-bottom: 10px !important;
+}
+
+/* Pastikan ikon di tanggal muncul */
+.timeline-date i {
+  background: transparent !important;
+  color: #ef4444 !important;
+  font-size: 1rem;
+}
+
+/* 5. Mobile Responsive */
+@media (max-width: 768px) {
+  .timeline::before { left: 20px !important; }
+  .timeline-item { 
+    width: 100% !important; 
+    padding-left: 45px !important; 
+    padding-right: 0 !important; 
+    text-align: left !important; 
+  }
+  .timeline-item.right { left: 0 !important; }
+  .timeline-item::after { left: 13px !important; }
+}
+/* Menempatkan kartu terakhir di tengah jika jumlahnya ganjil */
+@media (min-width: 992px) {
+    #kelompok .figure-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center; /* Ini kuncinya agar kartu terakhir ke tengah */
+        gap: 25px;
+    }
+
+    #kelompok .figure-card {
+        width: calc(33.333% - 25px); /* Tetap 3 kolom di desktop */
+        min-width: 300px;
+    }
+}
+
+@media (max-width: 991px) and (min-width: 769px) {
+    #kelompok .figure-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    #kelompok .figure-card {
+        width: calc(50% - 25px); /* 2 kolom di tablet */
+    }
+}
+.btn-download {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #ef4444; /* Warna merah agar mencolok */
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+}
+
+.btn-download:hover {
+    background-color: #dc2626;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(239, 68, 68, 0.4);
+}
